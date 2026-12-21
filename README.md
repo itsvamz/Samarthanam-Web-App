@@ -4,7 +4,7 @@
 
 > 🏆 **Finalist project, Morgan Stanley Code to Give.** Built for Samarthanam Trust, a non-profit that works with people with disabilities, to help it run events, manage volunteers and participants, and keep volunteers engaged.
 
-**Live demo:** https://samarthanam-web-app.vercel.app
+**Live demo:** https://samarthanam-web-app.vercel.app (auto-deployed from `main` on Vercel)
 
 | Role | Email | Password |
 |---|---|---|
