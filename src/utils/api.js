@@ -1,7 +1,16 @@
 import axios from 'axios';
+import { demoAdapter } from './demoBackend';
 
 // API base URL - change this to your backend URL
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
+
+// Demo mode: answer API calls in the browser with sample data (see demoBackend.js).
+// On by default when deployed without a backend URL; on localhost the real
+// Flask backend is used. Force with NEXT_PUBLIC_DEMO_MODE=true / false.
+const isLocalhost = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE
+  ? process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
+  : !process.env.NEXT_PUBLIC_API_URL && !isLocalhost;
 
 // Create an axios instance with common configs
 const apiClient = axios.create({
@@ -9,6 +18,7 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  ...(DEMO_MODE ? { adapter: demoAdapter } : {}),
 });
 
 // Request interceptor to add authentication token

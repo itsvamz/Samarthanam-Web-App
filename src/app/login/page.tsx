@@ -32,6 +32,7 @@ import { useRouter } from 'next/navigation';
 import Layout from '../../components/layout/Layout';
 import { useDispatch } from 'react-redux';
 import { login } from '../../redux/slices/authSlice';
+import { DEMO_MODE } from '../../utils/api';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -254,6 +255,12 @@ export default function LoginPage() {
               <Typography variant="h5" component="h1" gutterBottom align="center">
                 Welcome Back
               </Typography>
+
+              {DEMO_MODE && (
+                <Alert severity="info" sx={{ mb: 2 }}>
+                  Demo accounts: admin@samarthanam.org / admin123 · volunteer@example.com / volunteer123 · participant@example.com / participant123
+                </Alert>
+              )}
               
               <form onSubmit={handleLogin}>
                 <TextField
